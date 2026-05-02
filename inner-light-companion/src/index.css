@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Lumen — Mental Health Companion Design System
+   All colors MUST be HSL. Theme: deep charcoal + emerald glow.
+*/
+
+@layer base {
+  :root {
+    /* Light mode — airy lavender / sky */
+    --background: 230 50% 98%;
+    --foreground: 240 40% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 40% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 40% 12%;
+
+    --primary: 250 85% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 270 90% 70%;
+
+    --secondary: 230 40% 95%;
+    --secondary-foreground: 240 40% 18%;
+
+    --muted: 230 30% 93%;
+    --muted-foreground: 240 15% 45%;
+
+    --accent: 280 80% 95%;
+    --accent-foreground: 270 70% 35%;
+
+    --cyan: 195 95% 55%;
+    --magenta: 320 85% 60%;
+
+    --destructive: 350 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 30% 88%;
+    --input: 230 30% 88%;
+    --ring: 250 85% 60%;
+
+    --radius: 1.25rem;
+
+    --glass-bg: 0 0% 100% / 0.55;
+    --glass-border: 250 60% 85% / 0.5;
+
+    --gradient-primary: linear-gradient(135deg, hsl(250 85% 60%), hsl(285 90% 65%));
+    --gradient-vibrant: linear-gradient(135deg, hsl(220 90% 60%), hsl(270 85% 60%) 50%, hsl(320 85% 65%));
+    --gradient-cyan: linear-gradient(135deg, hsl(195 95% 55%), hsl(220 90% 60%));
+    --gradient-aurora: radial-gradient(at 20% 20%, hsl(250 90% 70% / 0.35), transparent 50%),
+                       radial-gradient(at 80% 0%, hsl(195 95% 60% / 0.25), transparent 50%),
+                       radial-gradient(at 80% 80%, hsl(320 85% 65% / 0.3), transparent 50%);
+    --gradient-hero: linear-gradient(180deg, hsl(230 50% 98%), hsl(250 60% 95%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100% / 0.85), hsl(250 60% 96% / 0.55));
+
+    --shadow-glow: 0 0 50px hsl(270 90% 65% / 0.35);
+    --shadow-elegant: 0 20px 50px -15px hsl(250 85% 50% / 0.3);
+    --shadow-card: 0 8px 32px -8px hsl(240 40% 20% / 0.12);
+    --shadow-neon: 0 0 30px hsl(195 95% 60% / 0.5), 0 0 60px hsl(270 90% 65% / 0.3);
+
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    /* Dark mode — deep midnight blue + electric purple + neon cyan */
+    --background: 235 45% 6%;
+    --foreground: 230 40% 96%;
+
+    --card: 235 40% 10%;
+    --card-foreground: 230 40% 96%;
+
+    --popover: 235 40% 10%;
+    --popover-foreground: 230 40% 96%;
+
+    --primary: 265 95% 70%;
+    --primary-foreground: 235 45% 8%;
+    --primary-glow: 285 100% 75%;
+
+    --secondary: 235 35% 14%;
+    --secondary-foreground: 230 40% 96%;
+
+    --muted: 235 30% 16%;
+    --muted-foreground: 230 20% 70%;
+
+    --accent: 270 70% 22%;
+    --accent-foreground: 280 100% 88%;
+
+    --cyan: 190 100% 60%;
+    --magenta: 320 100% 70%;
+
+    --destructive: 350 95% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 35% 22%;
+    --input: 240 35% 20%;
+    --ring: 265 95% 70%;
+
+    --glass-bg: 240 40% 14% / 0.55;
+    --glass-border: 265 80% 60% / 0.35;
+
+    --gradient-primary: linear-gradient(135deg, hsl(245 90% 60%), hsl(285 95% 70%));
+    --gradient-vibrant: linear-gradient(135deg, hsl(220 95% 60%), hsl(265 95% 65%) 50%, hsl(320 100% 70%));
+    --gradient-cyan: linear-gradient(135deg, hsl(190 100% 55%), hsl(245 90% 65%));
+    --gradient-aurora: radial-gradient(at 15% 20%, hsl(265 95% 55% / 0.45), transparent 55%),
+                       radial-gradient(at 85% 10%, hsl(195 100% 50% / 0.3), transparent 55%),
+                       radial-gradient(at 80% 90%, hsl(320 95% 55% / 0.35), transparent 55%),
+                       radial-gradient(at 10% 90%, hsl(220 95% 50% / 0.3), transparent 55%);
+    --gradient-hero: linear-gradient(180deg, hsl(235 45% 6%), hsl(245 50% 9%));
+    --gradient-card: linear-gradient(145deg, hsl(240 40% 14% / 0.8), hsl(265 50% 18% / 0.45));
+
+    --shadow-glow: 0 0 60px hsl(265 95% 60% / 0.55);
+    --shadow-elegant: 0 20px 60px -15px hsl(265 95% 40% / 0.5);
+    --shadow-card: 0 8px 32px -8px hsl(0 0% 0% / 0.5);
+    --shadow-neon: 0 0 30px hsl(190 100% 55% / 0.6), 0 0 60px hsl(285 95% 60% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-image: var(--gradient-hero);
+    background-attachment: fixed;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    background: var(--gradient-aurora);
+    filter: blur(70px);
+    z-index: -2;
+    animation: aurora-drift 20s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(hsl(var(--foreground) / 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+    z-index: -1;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+}
+
+@layer components {
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-card);
+  }
+
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-neon {
+    box-shadow: var(--shadow-neon);
+  }
+
+  .text-gradient {
+    background: var(--gradient-vibrant);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 6s ease-in-out infinite;
+  }
+
+  .bg-vibrant {
+    background: var(--gradient-vibrant);
+  }
+
+  .bg-cyan-grad {
+    background: var(--gradient-cyan);
+  }
+
+  /* Animated aurora backdrop */
+  .aurora {
+    position: relative;
+    isolation: isolate;
+  }
+  .aurora::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    background: var(--gradient-aurora);
+    filter: blur(60px);
+    z-index: -1;
+    animation: aurora-drift 18s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  /* Subtle dot grid overlay */
+  .grid-overlay::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(hsl(var(--foreground) / 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: -1;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  }
+
+  /* Gradient border card */
+  .card-gradient-border {
+    position: relative;
+    border-radius: var(--radius);
+  }
+  .card-gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--gradient-vibrant);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.4); }
+  50% { box-shadow: 0 0 60px hsl(var(--primary) / 0.8), 0 0 100px hsl(var(--primary-glow) / 0.4); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes breath {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes aurora-drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%  { transform: translate3d(2%, -3%, 0) rotate(8deg); }
+  100% { transform: translate3d(-3%, 2%, 0) rotate(-6deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
